@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Check, Terminal, Code2 } from "./icons";
+import { AnimateIn } from "./AnimateIn";
 
 interface CodeSnippet {
   id: string;
@@ -153,21 +154,23 @@ Connection closed.`,
   };
 
   return (
-    <section id="syntax" className="py-20 md:py-28 border-b border-neutral-800 bg-neutral-950/60">
+    <section id="syntax" className="py-20 md:py-28 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-950/60">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono font-medium text-[#A3E635] bg-[#A3E635]/10 border border-[#A3E635]/20 rounded mb-3">
-            <Code2 className="w-3.5 h-3.5" />
-            <span>Authoritative Language Syntax</span>
+        <AnimateIn>
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono font-medium text-[#4D7C0F] dark:text-[#A3E635] bg-[#A3E635]/20 dark:bg-[#A3E635]/10 border border-[#65A30D]/30 dark:border-[#A3E635]/20 rounded mb-3">
+              <Code2 className="w-3.5 h-3.5" />
+              <span>Authoritative Language Syntax</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#171717] dark:text-[#F8FAFC]">
+              One syntax across relational & document stores
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#525252] dark:text-neutral-400">
+              Plug provides a single, unified chained expression syntax. The core runtime plans the execution, while the adapter translates it to native SQL or BSON pipelines.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
-            One syntax across relational & document stores
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-neutral-400">
-            Plug provides a single, unified chained expression syntax. The core runtime plans the execution, while the adapter translates it to native SQL or BSON pipelines.
-          </p>
-        </div>
+        </AnimateIn>
 
         {/* Tab Selector */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
@@ -176,10 +179,10 @@ Connection closed.`,
               key={snippet.id}
               type="button"
               onClick={() => setActiveTab(idx)}
-              className={`px-4 py-2 text-xs sm:text-sm font-mono font-medium rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] ${
+              className={`px-4 py-2 text-xs sm:text-sm font-mono font-medium rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D7C0F] dark:focus-visible:ring-[#A3E635] ${
                 activeTab === idx
-                  ? "bg-[#171717] text-[#A3E635] border border-neutral-700 shadow-sm"
-                  : "bg-transparent text-neutral-400 hover:text-neutral-200 border border-transparent"
+                  ? "bg-white dark:bg-[#171717] text-[#4D7C0F] dark:text-[#A3E635] border border-neutral-300 dark:border-neutral-700 shadow-sm"
+                  : "bg-transparent text-[#525252] dark:text-neutral-400 hover:text-[#171717] dark:hover:text-neutral-200 border border-transparent"
               }`}
             >
               <span className="opacity-60 mr-1.5">$</span>
@@ -189,29 +192,29 @@ Connection closed.`,
         </div>
 
         {/* Code Editor Container */}
-        <div className="border border-neutral-800 rounded-xl bg-[#171717] overflow-hidden shadow-2xl">
+        <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-[#171717] overflow-hidden shadow-lg dark:shadow-2xl">
           {/* Editor Header Bar */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800 bg-neutral-900/90 text-xs">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/90 text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700" />
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700" />
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700" />
-              <span className="ml-2 font-mono text-neutral-300 font-semibold">{currentSnippet.filename}</span>
-              <span className="hidden sm:inline text-neutral-500 font-mono text-[11px]">— {currentSnippet.title}</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
+              <span className="ml-2 font-mono text-[#171717] dark:text-neutral-300 font-semibold">{currentSnippet.filename}</span>
+              <span className="hidden sm:inline text-[#525252] dark:text-neutral-500 font-mono text-[11px]">— {currentSnippet.title}</span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-[11px] font-mono text-neutral-500 hidden md:inline">Plug Language</span>
+              <span className="text-[11px] font-mono text-[#525252] dark:text-neutral-500 hidden md:inline">Plug Language</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-neutral-300 bg-neutral-800 hover:bg-neutral-700 hover:text-white rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A3E635]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-[#171717] dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4D7C0F] dark:focus-visible:ring-[#A3E635]"
                 aria-label="Copy code to clipboard"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#A3E635]" />
-                    <span className="text-[#A3E635]">Copied</span>
+                    <Check className="w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#A3E635]" />
+                    <span className="text-[#4D7C0F] dark:text-[#A3E635]">Copied</span>
                   </>
                 ) : (
                   <>
@@ -224,16 +227,16 @@ Connection closed.`,
           </div>
 
           {/* Code Body */}
-          <div className="p-4 sm:p-6 overflow-x-auto bg-[#141414] font-mono text-xs sm:text-sm leading-relaxed text-neutral-300">
+          <div className="p-4 sm:p-6 overflow-x-auto bg-white dark:bg-[#141414] font-mono text-xs sm:text-sm leading-relaxed text-[#171717] dark:text-neutral-300">
             <pre className="grid grid-cols-[auto_1fr] gap-x-4">
-              <span className="select-none text-neutral-600 text-right pr-2 border-r border-neutral-800/80">
+              <span className="select-none text-neutral-400 dark:text-neutral-600 text-right pr-2 border-r border-neutral-200 dark:border-neutral-800/80">
                 {currentSnippet.code.split("\n").map((_, i) => (
                   <span key={i} className="block leading-relaxed">
                     {i + 1}
                   </span>
                 ))}
               </span>
-              <code className="text-neutral-200">
+              <code className="text-[#171717] dark:text-neutral-200">
                 {currentSnippet.code.split("\n").map((line, i) => {
                   const isComment = line.trim().startsWith("#");
                   const isPlugCall = line.includes("plug.") || line.includes(".where") || line.includes(".join") || line.includes(".sort") || line.includes(".limit") || line.includes(".get") || line.includes(".create");
@@ -244,7 +247,7 @@ Connection closed.`,
                         <span className="text-neutral-500 italic">{line}</span>
                       ) : isPlugCall ? (
                         <span>
-                          <span className="text-[#A3E635] font-semibold">{line.split("(")[0]}</span>
+                          <span className="text-[#4D7C0F] dark:text-[#A3E635] font-semibold">{line.split("(")[0]}</span>
                           <span>{line.slice(line.split("(")[0].length)}</span>
                         </span>
                       ) : (
@@ -258,12 +261,12 @@ Connection closed.`,
           </div>
 
           {/* Interactive Output Terminal */}
-          <div className="border-t border-neutral-800 bg-black/90 p-4 sm:p-5">
-            <div className="flex items-center gap-2 mb-2.5 text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
-              <Terminal className="w-3.5 h-3.5 text-[#A3E635]" />
+          <div className="border-t border-neutral-200 dark:border-neutral-800 bg-slate-100 dark:bg-black/90 p-4 sm:p-5">
+            <div className="flex items-center gap-2 mb-2.5 text-[11px] font-mono text-[#525252] dark:text-neutral-400 uppercase tracking-wider">
+              <Terminal className="w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#A3E635]" />
               <span>Execution Output</span>
             </div>
-            <pre className="font-mono text-xs text-neutral-300 leading-relaxed overflow-x-auto whitespace-pre">
+            <pre className="font-mono text-xs text-neutral-800 dark:text-neutral-300 leading-relaxed overflow-x-auto whitespace-pre">
               {currentSnippet.output}
             </pre>
           </div>

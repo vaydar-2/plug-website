@@ -1,19 +1,37 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-graphite: #171717;
   --color-plug-lime: #A3E635;
   --color-slate-dim: #525252;
   --color-snow: #F8FAFC;
-  
+
   --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
+  --background: #F8FAFC;
+  --foreground: #171717;
+  --surface: #FFFFFF;
+  --surface-muted: #F1F5F9;
+  --border-color: #E2E8F0;
+  --text-secondary: #525252;
+  --accent-text: #4D7C0F;
+  color-scheme: light;
+}
+
+.dark {
   --background: #171717;
   --foreground: #F8FAFC;
+  --surface: #141414;
+  --surface-muted: #1E1E1E;
+  --border-color: #262626;
+  --text-secondary: #A3A3A3;
+  --accent-text: #A3E635;
   color-scheme: dark;
 }
 
@@ -22,9 +40,10 @@ html {
 }
 
 body {
-  background-color: #171717;
-  color: #F8FAFC;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-body);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -34,4 +53,69 @@ h1, h2, h3, h4, h5, h6 {
 
 pre, code {
   font-family: var(--font-code);
+}
+
+/* Reusable viewport entry animations */
+.plug-animate-in {
+  opacity: 0;
+  transform: translateY(var(--plug-y-offset, 14px));
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.plug-animate-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Selective 3D depth utilities (desktop only, flat on mobile & reduced motion) */
+@media (min-width: 768px) {
+  .plug-3d-stage {
+    perspective: 1100px;
+  }
+
+  .plug-3d-card {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  .plug-3d-card:hover {
+    transform: translateY(-4px) rotateX(1.5deg);
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.18),
+      0 0 0 1px rgba(163, 230, 53, 0.22);
+  }
+
+  .dark .plug-3d-card:hover {
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.65),
+      0 0 24px -8px rgba(163, 230, 53, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .plug-animate-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .plug-3d-card:hover {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Terminal, Check, Copy } from "./icons";
+import { AnimateIn } from "./AnimateIn";
 
 interface CliCommand {
   cmd: string;
@@ -97,36 +98,39 @@ Commands:
   };
 
   return (
-    <section id="cli" className="py-20 md:py-28 border-b border-neutral-800 bg-neutral-950/70">
+    <section id="cli" className="py-20 md:py-28 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-950/70">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono font-medium text-[#A3E635] bg-[#A3E635]/10 border border-[#A3E635]/20 rounded mb-3">
-            <Terminal className="w-3.5 h-3.5" />
-            <span>Command-Line Interface</span>
+        <AnimateIn>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono font-medium text-[#4D7C0F] dark:text-[#A3E635] bg-[#A3E635]/20 dark:bg-[#A3E635]/10 border border-[#65A30D]/30 dark:border-[#A3E635]/20 rounded mb-3">
+              <Terminal className="w-3.5 h-3.5" />
+              <span>Command-Line Interface</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#171717] dark:text-[#F8FAFC]">
+              CLI & Packaging
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#525252] dark:text-neutral-400">
+              Plug provides a focused CLI interface for script execution and syntax checking. Distributed as an executable JAR with bundled drivers or as a native executable.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
-            CLI & Packaging
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-neutral-400">
-            Plug provides a focused CLI interface for script execution and syntax checking. Distributed as an executable JAR with bundled drivers or as a native executable.
-          </p>
-        </div>
+        </AnimateIn>
 
         {/* CLI Interactive Widget */}
-        <div className="border border-neutral-800 rounded-xl bg-[#171717] overflow-hidden shadow-2xl">
+        <AnimateIn delay={80}>
+          <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-[#171717] overflow-hidden shadow-lg dark:shadow-2xl">
           {/* Top Bar with Command Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-3 border-b border-neutral-800 bg-neutral-900/90">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/90">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {commands.map((c, i) => (
                 <button
                   key={c.name}
                   type="button"
                   onClick={() => setActiveIdx(i)}
-                  className={`px-3 py-1.5 text-xs font-mono rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A3E635] ${
+                  className={`px-3 py-1.5 text-xs font-mono rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4D7C0F] dark:focus-visible:ring-[#A3E635] ${
                     activeIdx === i
-                      ? "bg-[#171717] text-[#A3E635] border border-neutral-700 font-semibold"
-                      : "text-neutral-400 hover:text-white"
+                      ? "bg-white dark:bg-[#171717] text-[#4D7C0F] dark:text-[#A3E635] border border-neutral-300 dark:border-neutral-700 font-semibold shadow-xs dark:shadow-none"
+                      : "text-[#525252] dark:text-neutral-400 hover:text-[#171717] dark:hover:text-white"
                   }`}
                 >
                   plug {c.name}
@@ -137,13 +141,13 @@ Commands:
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-neutral-300 bg-neutral-800 hover:bg-neutral-700 hover:text-white rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A3E635]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-[#171717] dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4D7C0F] dark:focus-visible:ring-[#A3E635]"
               aria-label="Copy CLI command"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#A3E635]" />
-                  <span className="text-[#A3E635]">Copied</span>
+                  <Check className="w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#A3E635]" />
+                  <span className="text-[#4D7C0F] dark:text-[#A3E635]">Copied</span>
                 </>
               ) : (
                 <>
@@ -155,21 +159,21 @@ Commands:
           </div>
 
           {/* Description & Command Header */}
-          <div className="p-4 sm:p-6 border-b border-neutral-800/80 bg-neutral-900/40">
-            <div className="flex items-center gap-2 mb-2 font-mono text-sm sm:text-base text-[#F8FAFC]">
-              <span className="text-[#A3E635] font-bold">$</span>
+          <div className="p-4 sm:p-6 border-b border-neutral-200 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/40">
+            <div className="flex items-center gap-2 mb-2 font-mono text-sm sm:text-base text-[#171717] dark:text-[#F8FAFC]">
+              <span className="text-[#4D7C0F] dark:text-[#A3E635] font-bold">$</span>
               <span>{active.cmd}</span>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-400">{active.summary}</p>
+            <p className="text-xs sm:text-sm text-[#525252] dark:text-neutral-400">{active.summary}</p>
 
             {/* Notes */}
-            <div className="mt-4 pt-3 border-t border-neutral-800/60">
+            <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800/60">
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-1.5">
                 Behavior & Notes
               </span>
-              <div className="space-y-1 font-mono text-xs text-neutral-400">
+              <div className="space-y-1 font-mono text-xs text-[#525252] dark:text-neutral-400">
                 {active.details.map((detail, idx) => (
-                  <div key={idx} className="text-neutral-400">
+                  <div key={idx} className="text-[#525252] dark:text-neutral-400">
                     • {detail}
                   </div>
                 ))}
@@ -178,10 +182,11 @@ Commands:
           </div>
 
           {/* Terminal Output */}
-          <div className="p-4 sm:p-6 bg-black/95 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-neutral-300">
+          <div className="p-4 sm:p-6 bg-slate-100 dark:bg-black/95 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-neutral-800 dark:text-neutral-300">
             <pre className="whitespace-pre">{active.output}</pre>
           </div>
-        </div>
+          </div>
+        </AnimateIn>
       </div>
     </section>
   );
