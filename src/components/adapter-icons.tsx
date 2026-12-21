@@ -127,12 +127,12 @@ export function PlugDbIcon({ className = "w-7 h-7" }: AdapterIconProps) {
         width="20"
         height="20"
         rx="5"
-        className="stroke-amber-600 dark:stroke-amber-400"
+        className="stroke-[#525252] dark:stroke-neutral-400"
         strokeWidth="1.8"
       />
       <path
         d="M13 10.5V14.5M19 10.5V14.5M10.5 15.5H21.5V17.5C21.5 20 19.2 21.8 16 21.8C12.8 21.8 10.5 20 10.5 17.5V15.5Z"
-        className="stroke-amber-600 dark:stroke-amber-400"
+        className="stroke-[#525252] dark:stroke-neutral-400"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"

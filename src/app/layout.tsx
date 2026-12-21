@@ -2,12 +2,42 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Plug — The Database-Agnostic Programming Language & Runtime",
+  metadataBase: new URL(siteUrl),
+  title: "Plug — Database-Agnostic Query Language & Runtime",
   description:
-    "Plug is a modern, developer-first, database-agnostic programming language and runtime that connects to different database systems through modular adapters.",
+    "Plug is a database-agnostic query language and runtime for Java 17+. Write one chained .plug script and run it against the in-memory mock, PostgreSQL, or MongoDB through adapters.",
+  keywords: [
+    "Plug",
+    "query language",
+    "database-agnostic",
+    "PostgreSQL",
+    "MongoDB",
+    "Java",
+    "developer tools",
+  ],
   icons: {
     icon: "/assets/favicon.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Plug",
+    title: "Plug — Database-Agnostic Query Language & Runtime",
+    description:
+      "One chained .plug script, any supported database. Explore the language, adapters, CLI, and the Windows preview release.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Plug — Database-Agnostic Query Language & Runtime",
+    description:
+      "One chained .plug script, any supported database. Explore the language, adapters, CLI, and the Windows preview release.",
   },
 };
 
@@ -33,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="h-full scroll-smooth antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +77,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#171717] text-[#171717] dark:text-[#F8FAFC] selection:bg-[#A3E635] selection:text-[#171717]">
+      <body className="flex min-h-full flex-col bg-[#F8FAFC] text-[#171717] selection:bg-[#A3E635] selection:text-[#171717] dark:bg-[#171717] dark:text-[#F8FAFC]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
