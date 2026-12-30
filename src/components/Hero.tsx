@@ -16,12 +16,13 @@ const heroCode = `plug.connect(
 
 plug.use("users");
 
-plug.get(name, country, balance)
+plug.get(name, balance)
     .where(
         (balance, GT, 10000)
         AND
         (country, NE, "Nigeria")
     )
+    .sort(balance, DESC)
     .limit(2);`;
 
 const heroOutput = `$ plug run examples/test.plug
@@ -32,10 +33,9 @@ Database: mydb
 Username: victor
 Connection successful.
 Using collection: users
-Executing plan: ExecutionPlan{...}
-Records found: 9
-{country=Nigeria, name=Michael}
-...`;
+Records found: 2
+{name=Thomas, balance=91000}
+{name=James, balance=68000}`;
 
 const highlights = [
   "3 built-in adapters: mock, PostgreSQL, MongoDB",

@@ -8,27 +8,29 @@ export function Footer() {
     {
       title: "Product",
       links: [
-        { label: "Overview", href: "#overview" },
-        { label: "Showcase", href: "#showcase" },
-        { label: "Language", href: "#language" },
-        { label: "Architecture", href: "#architecture" },
-        { label: "Downloads", href: "#downloads" },
+        { label: "Overview", href: "/#overview" },
+        { label: "Showcase", href: "/#showcase" },
+        { label: "Language", href: "/#language" },
+        { label: "Architecture", href: "/#architecture" },
+        { label: "Downloads", href: "/#downloads" },
       ],
     },
     {
       title: "Adapters",
       links: [
-        { label: "Mock In-Memory", href: "#adapters" },
-        { label: "PostgreSQL", href: "#adapters" },
-        { label: "MongoDB", href: "#adapters" },
-        { label: "Adapter contract", href: "#adapters" },
+        { label: "Mock In-Memory", href: "/#adapters" },
+        { label: "PostgreSQL", href: "/#adapters" },
+        { label: "MongoDB", href: "/#adapters" },
+        { label: "Adapter contract", href: "/#adapters" },
       ],
     },
     {
       title: "Resources",
       links: [
+        { label: "Documentation", href: "/docs" },
+        { label: "Architecture deep dive", href: "/architecture" },
         { label: "GitHub Repository", href: release.repositoryUrl, external: true },
-        { label: "Documentation (README)", href: release.readmeUrl, external: true },
+        { label: "README", href: release.readmeUrl, external: true },
         { label: "GitHub Releases", href: release.releasesUrl, external: true },
         { label: "Issue Tracker", href: release.issuesUrl, external: true },
       ],
@@ -36,8 +38,9 @@ export function Footer() {
     {
       title: "Get Started",
       links: [
-        { label: "CLI Reference", href: "#cli" },
-        { label: "Quickstart", href: "#quickstart" },
+        { label: "Installation", href: "/docs/getting-started/installation" },
+        { label: "Quickstart", href: "/docs/getting-started/quick-start" },
+        { label: "CLI Reference", href: "/docs/cli" },
         { label: "Windows Installer (.msi)", href: release.downloads[0].url, external: true },
         { label: "Windows Portable (.zip)", href: release.downloads[1].url, external: true },
       ],

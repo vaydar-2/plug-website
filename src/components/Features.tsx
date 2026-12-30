@@ -24,7 +24,7 @@ export function Features() {
         </div>
       </AnimateIn>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {featureGroups.map((group, idx) => (
           <AnimateIn key={group.title} delay={idx * 60}>
             <div className="flex h-full flex-col rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 p-5 sm:p-6">

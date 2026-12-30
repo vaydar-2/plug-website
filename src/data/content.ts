@@ -1,14 +1,24 @@
 import { release } from "./release";
 
-export const navLinks = [
-  { name: "Overview", href: "#overview" },
-  { name: "Showcase", href: "#showcase" },
-  { name: "Language", href: "#language" },
-  { name: "Architecture", href: "#architecture" },
-  { name: "Adapters", href: "#adapters" },
-  { name: "CLI", href: "#cli" },
-  { name: "Downloads", href: "#downloads" },
+export const primaryNavLinks = [
+  { name: "Overview", href: "/#overview" },
+  { name: "Language", href: "/#language" },
+  { name: "Adapters", href: "/#adapters" },
+  { name: "Docs", href: "/docs" },
 ] as const;
+
+export const resourceLinks = [
+  { name: "Architecture", href: "/architecture" },
+  { name: "Examples", href: "/examples" },
+  { name: "Changelog", href: "/changelog" },
+  { name: "Contributing", href: "/contributing" },
+  { name: "Roadmap", href: "/roadmap" },
+] as const;
+
+export const downloadLink = {
+  name: "Download",
+  href: "/#downloads",
+} as const;
 
 export const externalLinks = {
   github: release.repositoryUrl,
@@ -45,12 +55,13 @@ export const showcaseSnippets: ShowcaseSnippet[] = [
 
 plug.use("users");
 
-plug.get(name, country, balance)
+plug.get(name, balance)
     .where(
         (balance, GT, 10000)
         AND
         (country, NE, "Nigeria")
     )
+    .sort(balance, DESC)
     .limit(2);`,
     output: `$ plug run examples/test.plug
 Mock database connected:
@@ -60,10 +71,9 @@ Database: mydb
 Username: victor
 Connection successful.
 Using collection: users
-Executing plan: ExecutionPlan{...}
-Records found: 9
-{country=Nigeria, name=Michael}
-...`,
+Records found: 2
+{name=Thomas, balance=91000}
+{name=James, balance=68000}`,
     outputLabel: "Documented mock output (excerpt)",
     notes: [
       "driver defaults to \"mock\" when omitted",
@@ -477,10 +487,9 @@ Database: mydb
 Username: victor
 Connection successful.
 Using collection: users
-Executing plan: ExecutionPlan{...}
-Records found: 9
-{country=Nigeria, name=Michael}
-...`,
+Records found: 2
+{name=Thomas, balance=91000}
+{name=James, balance=68000}`,
   },
   {
     id: "check",

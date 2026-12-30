@@ -1,4 +1,5 @@
-import { Layers } from "./icons";
+import Link from "next/link";
+import { ArrowRight, Layers } from "./icons";
 import { AnimateIn } from "./AnimateIn";
 import { Section } from "./ui/Section";
 import { Badge } from "./ui/Badge";
@@ -53,6 +54,18 @@ export function Architecture() {
           </AnimateIn>
         ))}
       </div>
+
+      <AnimateIn delay={180}>
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/architecture"
+            className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D7C0F] dark:border-neutral-800 dark:bg-neutral-950/60 dark:text-neutral-200 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:focus-visible:ring-[#A3E635]"
+          >
+            <span>Explore the full architecture</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </AnimateIn>
     </Section>
   );
 }

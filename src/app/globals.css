@@ -55,6 +55,142 @@ pre, code {
   font-family: var(--font-code);
 }
 
+/* Offset anchored architecture sections below the sticky site nav and section nav. */
+.architecture-section {
+  scroll-margin-top: 8rem;
+}
+
+/* Offset anchored examples sections and the mobile detail panel below sticky nav. */
+.examples-section {
+  scroll-margin-top: 7.5rem;
+}
+
+.examples-detail-anchor {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Subtle technical accents in the examples hero preview. */
+.examples-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: 2px;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #a3e635, transparent);
+  animation: examples-beam 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes examples-beam {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(275%);
+  }
+}
+
+.examples-trace-line {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 2rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(101, 163, 13, 0.2),
+    rgba(101, 163, 13, 0.65),
+    rgba(101, 163, 13, 0.2)
+  );
+  background-size: 200% 100%;
+  animation: examples-trace 4s linear infinite;
+}
+
+@keyframes examples-trace {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Hide horizontal scrollbars on compact in-page tab strips. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Navigation dropdown and mobile drawer transitions. */
+@keyframes nav-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nav-menu-enter {
+  transform-origin: top left;
+  animation: nav-menu-in 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nav-submenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-submenu-enter {
+  animation: nav-submenu-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nav-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nav-overlay-enter {
+  animation: nav-overlay-in 180ms ease-out;
+}
+
+@keyframes nav-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.nav-drawer-enter {
+  animation: nav-drawer-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Reusable viewport entry animations */
 .plug-animate-in {
   opacity: 0;
@@ -109,6 +245,15 @@ pre, code {
 
   .plug-3d-card:hover {
     transform: none !important;
+  }
+
+  .examples-beam {
+    display: none;
+  }
+
+  .examples-trace-line {
+    animation: none;
+    background-position: 0 0;
   }
 
   *,

@@ -1,11 +1,10 @@
 import React from "react";
+import Image from "next/image";
 import { Boxes, ArrowRight } from "./icons";
 import { AnimateIn } from "./AnimateIn";
 import { Section } from "./ui/Section";
 import { Badge } from "./ui/Badge";
 import {
-  PostgresIcon,
-  MongoIcon,
   MockMemoryIcon,
   PlugDbIcon,
   RoadmapDbIcon,
@@ -15,8 +14,26 @@ import { release } from "@/data/release";
 
 const adapterIcons: Record<string, React.ReactNode> = {
   mock: <MockMemoryIcon className="h-7 w-7" />,
-  postgres: <PostgresIcon className="h-7 w-7" />,
-  mongo: <MongoIcon className="h-7 w-7" />,
+  postgres: (
+    <Image
+      src="/assets/comm/PostgreSQL_logo.3colors.svg"
+      alt=""
+      width={28}
+      height={29}
+      className="h-7 w-7 object-contain"
+      unoptimized
+    />
+  ),
+  mongo: (
+    <Image
+      src="/assets/comm/SpringGreen%20-%20Logomark.svg"
+      alt=""
+      width={16}
+      height={28}
+      className="h-7 w-auto object-contain"
+      unoptimized
+    />
+  ),
   plugdb: <PlugDbIcon className="h-7 w-7" />,
   more: <RoadmapDbIcon className="h-7 w-7" />,
 };
